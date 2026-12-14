@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARKBISHT JARVIS</title>
+<style>
+body {
+  background: #050b18;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px 15px;
+}
+h1 { color: #00cfff; letter-spacing: 3px; }
+.circle {
+  width: 180px;
+  height: 180px;
+  border: 4px solid #00cfff;
+  border-radius: 50%;
+  margin: 40px auto;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+  color: #00cfff;
+  box-shadow: 0 0 30px #008cff;
+}
+button {
+  background: #008cff;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 10px;
+  margin: 8px;
+  font-size: 16px;
+}
+#reply { color: #00cfff; margin-top: 25px; }
+</style>
+</head>
+<body>
+
+<h1>DARKBISHT JARVIS</h1>
+<p>PERSONAL AI ASSISTANT</p>
+
+<div class="circle">J</div>
+
+<h2>Welcome, DarkBisht!</h2>
+<p>All systems are ready.</p>
+
+<button onclick="activate()">Activate JARVIS</button>
+<button onclick="hello()">Test Voice</button>
+
+<div id="reply">System Standby...</div>
+
+<script>
+function say(message) {
+  document.getElementById("reply").innerText = message;
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+    let speech = new SpeechSynthesisUtterance(message);
+    speech.lang = "en-IN";
+    speechSynthesis.speak(speech);
+  }
+}
+
+function activate() {
+  say("Good evening, DarkBisht. All systems are ready.");
+}
+
+function hello() {
+  say("Hello boss. JARVIS is online.");
+}
+</script>
+
+</body>
+</html>
