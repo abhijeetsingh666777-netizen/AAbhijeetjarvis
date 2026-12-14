@@ -4,73 +4,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DARKBISHT JARVIS</title>
+<title>DARKBISHT JARVIS AI</title>
 <style>
-body {
-  background: #050b18;
-  color: white;
-  font-family: Arial;
-  text-align: center;
-  padding: 30px 15px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b18;color:white;
+ font-family:Arial,sans-serif;min-height:100vh;
 }
-h1 { color: #00cfff; letter-spacing: 3px; }
-.circle {
-  width: 180px;
-  height: 180px;
-  border: 4px solid #00cfff;
-  border-radius: 50%;
-  margin: 40px auto;
-  display: grid;
-  place-items: center;
-  font-size: 65px;
-  color: #00cfff;
-  box-shadow: 0 0 30px #008cff;
+header{
+ text-align:center;padding:22px;
+ border-bottom:1px solid #164667;
 }
-button {
-  background: #008cff;
-  color: white;
-  border: none;
-  padding: 14px 22px;
-  border-radius: 10px;
-  margin: 8px;
-  font-size: 16px;
+header h1{color:#24cfff;letter-spacing:3px}
+.status{color:#42e6a0;font-size:13px}
+main{max-width:650px;margin:auto;padding:18px}
+.circle{
+ width:120px;height:120px;border:3px solid #20cfff;
+ border-radius:50%;display:grid;place-items:center;
+ margin:20px auto;font-size:48px;color:#20cfff;
+ box-shadow:0 0 30px #008cff;
+ animation:glow 2s infinite alternate;
 }
-#reply { color: #00cfff; margin-top: 25px; }
+@keyframes glow{
+ to{box-shadow:0 0 45px #008cff}
+}
+h2{text-align:center}
+#chat{
+ background:#0b192b;border:1px solid #164667;
+ border-radius:15px;padding:14px;
+ min-height:270px;max-height:400px;overflow-y:auto;
+}
+.message{
+ padding:12px;border-radius:12px;
+ margin:10px 0;line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.bot{background:#102c43;color:#68dcff}
+.user{background:#075c89;text-align:right}
+.input-area{display:flex;gap:8px;margin-top:14px}
+input{
+ min-width:0;flex:1;padding:14px;
+ border-radius:10px;border:1px solid #1685bd;
+ background:#0b192b;color:white;outline:none;
+}
+button{
+ border:0;border-radius:10px;
+ background:#087fba;color:white;
+ padding:13px;font-size:15px;
+}
+#mic{display:block;margin:12px auto;background:#123b58}
+footer{text-align:center;color:#829bb0;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
 
-<h1>DARKBISHT JARVIS</h1>
-<p>PERSONAL AI ASSISTANT</p>
+<header>
+<h1>DARKBISHT</h1>
+<div class="status">● JARVIS SYSTEM ONLINE</div>
+</header>
 
+<main>
 <div class="circle">J</div>
-
 <h2>Welcome, DarkBisht!</h2>
-<p>All systems are ready.</p>
+<p style="text-align:center;color:#91b6cc">
+Your Personal AI Assistant
+</p>
 
-<button onclick="activate()">Activate JARVIS</button>
-<button onclick="hello()">Test Voice</button>
+<div id="chat">
+<div class="message bot">
+Hello Boss! I am JARVIS. How can I help you today?
+</div>
+</div>
 
-<div id="reply">System Standby...</div>
+<div class="input-area">
+<input id="question" placeholder="Ask me anything...">
+<button id="send" onclick="sendMessage()">Send</button>
+</div>
+
+<button id="mic" onclick="listen()">🎙️ Speak to JARVIS</button>
+
+<footer>
+DARKBISHT JARVIS AI · VERSION 2.0
+</footer>
+</main>
 
 <script>
-function say(message) {
-  document.getElementById("reply").innerText = message;
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-    let speech = new SpeechSynthesisUtterance(message);
-    speech.lang = "en-IN";
-    speechSynthesis.speak(speech);
-  }
+const chat=document.getElementById("chat");
+const input=document.getElementById("question");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
 }
 
-function activate() {
-  say("Good evening, DarkBisht. All systems are ready.");
+function speak(text){
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const voice=new SpeechSynthesisUtterance(text);
+ voice.lang="en-IN";
+ speechSynthesis.speak(voice);
 }
 
-function hello() {
-  say("Hello boss. JARVIS is online.");
+async function sendMessage(){
+ const question=input.value.trim();
+ if(!question)return;
+
+ addMessage(question,"user");
+ input.value="";
+
+ addMessage("AI connection is not configured yet. Please connect the secure AI backend in the next setup step.","bot");
 }
+
+function listen(){
+ const SpeechRecognition=
+ window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+ addMessage("Voice input is not supported in this browser. Try Chrome.","bot");
+ return;
+ }
+
+ const recognition=new SpeechRecognition();
+ recognition.lang="en-IN";
+ recognition.onresult=function(event){
+ input.value=event.results[0][0].transcript;
+ sendMessage();
+ };
+ recognition.onerror=function(){
+ addMessage("Voice input could not be started. Please try again.","bot");
+ };
+ recognition.start();
+}
+
+input.addEventListener("keydown",function(event){
+ if(event.key==="Enter")sendMessage();
+});
 </script>
 
 </body>
